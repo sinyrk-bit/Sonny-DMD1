@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dead Man's Draw Online</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="title"><span>Dead Man's Draw</span> Online</div>
+        <div class="sub">Render-ready Multiplayer-Version mit Ablagestapel, Traits und Karten-Artworks.</div>
+      </div>
+      <div class="badge">Online • 2–4 Spieler</div>
+    </div>
+
+    <div class="topgrid">
+      <div class="leftcol">
+        <div class="panel pad stack">
+          <input id="name" placeholder="Dein Name" maxlength="20" />
+          <button class="btn" id="createBtn">Raum erstellen</button>
+          <input id="roomCode" placeholder="Room Code" />
+          <button class="btn dark" id="joinBtn">Raum beitreten</button>
+          <button class="btn dark" id="renameBtn">Name ändern</button>
+          <div class="notice" id="inviteBox">Erstelle einen Raum oder tritt einem bei.</div>
+        </div>
+
+        <div class="panel pad">
+          <div class="panelTitle">Ablagestapel</div>
+          <div class="hud">
+            <div class="chip">Discard: <b id="discardCount">0</b></div>
+          </div>
+          <div class="discardPreview" id="discardPreview"></div>
+          <div class="notice" id="peekBox" style="margin-top:10px">Oracle Peek: -</div>
+        </div>
+      </div>
+
+      <div class="panel board">
+        <div class="hud">
+          <div class="chip">Room: <b id="roomId">-</b></div>
+          <div class="chip">Status: <b id="status">Lobby</b></div>
+          <div class="chip">Deck: <b id="deckCount">0</b></div>
+        </div>
+
+        <div class="opponents" id="opponents"></div>
+
+        <div class="arena">
+          <div class="arenaLabel">Play Area</div>
+          <div class="playArea" id="playArea"></div>
+          <div class="choices" id="choices"></div>
+          <div class="notice" id="pendingInfo" style="margin-top:12px">Ziehe Karten, aber buste nicht.</div>
+        </div>
+
+        <div class="controls">
+          <button class="btn gold" id="startBtn">Spiel starten</button>
+          <button class="btn" id="drawBtn">Karte ziehen</button>
+          <button class="btn dark" id="bankBtn">Banken</button>
+          <button class="btn dark" id="showTraitsBtn">Traits anzeigen</button>
+        </div>
+
+        <div class="mePanel" id="mePanel"></div>
+      </div>
+
+      <div class="rightcol">
+        <div class="panel pad">
+          <div class="panelTitle">Chat</div>
+          <div class="chatBox" id="chat"></div>
+          <div class="stack" style="margin-top:10px">
+            <input id="chatInput" placeholder="Nachricht eingeben" />
+            <button class="btn dark" id="sendChatBtn">Senden</button>
+          </div>
+        </div>
+        <div class="panel pad">
+          <div class="panelTitle">Log</div>
+          <div class="logBox" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="traitOverlay" id="traitOverlay">
+    <div class="traitModal panel">
+      <div class="traitModalTop">
+        <div>
+          <div class="panelTitle">Traits im Spiel</div>
+          <div class="small">Alle Spieler, ihre Trait-Bilder und Effekte auf einen Blick.</div>
+        </div>
+        <button class="btn dark" id="closeTraitsBtn">Schließen</button>
+      </div>
+      <div class="traitGrid" id="traitGrid"></div>
+    </div>
+  </div>
+
+  <div class="winScreen" id="winScreen">
+    <div class="winCard">
+      <div class="small">Spiel beendet</div>
+      <h1 style="margin:10px 0 0">🏆 <span id="winnerName">-</span></h1>
+      <div class="sub">mit <b id="winnerScore">0</b> Punkten</div>
+      <div class="rank" id="rank"></div>
+    </div>
+  </div>
+
+  <audio id="sDraw" preload="auto"><source src="data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAA" type="audio/wav"></audio>
+  <audio id="sBank" preload="auto"><source src="data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAA" type="audio/wav"></audio>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
